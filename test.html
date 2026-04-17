@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Cards</title>
+    <style>
+        /* 1. БАЗОВЫЙ ФОН И СЕТКА */
+        body {
+            background-color: #0b0c0e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: sans-serif;
+        }
+
+        /* 2. КОНТЕЙНЕР КАРТОЧКИ */
+        .product-card {
+            position: relative;
+            width: 300px;
+            margin: 20px;
+            perspective: 1000px;
+            overflow: visible; /* Чтобы надпись парила */
+        }
+
+        /* 3. ВНУТРЕННИЙ БЛОК (ТО, ЧТО КРУТИТСЯ) */
+        .card-inner {
+            position: relative;
+            background: #111215;
+            border-radius: 14px;
+            padding: 2px;
+            overflow: hidden;
+            transition: transform 0.1s ease-out;
+            transform-style: preserve-3d;
+            border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* 4. ПАРЯЩАЯ НАДПИСЬ */
+        .statusUD {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) translateZ(50px);
+            background: #007bff;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            z-index: 100;
+            white-space: nowrap;
+            pointer-events: none; /* Пропускает клики */
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.5);
+        }
+
+        /* 5. КОНТЕНТ */
+        .card-header img {
+            width: 100%;
+            display: block;
+        }
+
+        .card-content {
+            padding: 20px;
+            color: white;
+            position: relative;
+            z-index: 10;
+        }
+
+        .btn-select {
+            background: transparent;
+            border: 1px solid #007bff;
+            color: #007bff;
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-select:hover {
+            background: #007bff;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="product-card">
+        <div class="statusUD">STATUS: UNDETECTED</div>
+        <div class="card-inner">
+            <div class="card-header">
+                <div style="width:100%; height:150px; background: #222;"></div>
+            </div>
+            <div class="card-content">
+                <h3>GTA V Online</h3>
+                <p>Работает стабильно</p>
+                <button class="btn-select" onclick="alert('Клик работает!')">ВЫБРАТЬ</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const cards = document.querySelectorAll('.product-card');
+
+        cards.forEach(card => {
+            const inner = card.querySelector('.card-inner');
+
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                // Наклон: чем больше делитель, тем меньше угол
+                const rotateX = (centerY - y) / 15;
+                const rotateY = (x - centerX) / 15;
+                
+                inner.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                inner.style.transform = `rotateX(0deg) rotateY(0deg) scale(1)`;
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1236 @@
+/* Когда у body есть этот класс, цвета меняются */
+body.light-theme {
+    --bg-dark: #f5f7f9;       /* Светло-серый фон вместо черного */
+    --bg-card: #ffffff;       /* Белые карточки */
+    --text-main: #1a1d21;     /* Темный текст вместо белого */
+    --text-muted: #64748b;    /* Серый текст для описаний */
+}
+
+/* Дополнительные правки для читаемости в светлом режиме */
+body.light-theme .bg-grid {
+    opacity: 0.4; /* Делаем сетку менее заметной */
+    filter: invert(1); /* Инвертируем цвет сетки в темный */
+}
+
+body.light-theme .product-card {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); /* Мягкая тень для белых карточек */
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+body.light-theme header {
+    background: rgba(255, 255, 255, 0.8); /* Светлая шапка */
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+body.light-theme .modal-content {
+    background: #ffffff;
+    color: #1a1d21;
+}
+/* Исправление статистики в светлой теме */
+body.light-theme .stat-value {
+    color: var(--primary) !important; /* Делаем цифры синими (основной акцент) */
+    text-shadow: 0 5px 15px rgba(0, 123, 255, 0.2); /* Мягкая синяя тень вместо белой */
+}
+
+body.light-theme .stat-label {
+    color: #4a5568; /* Темно-серый текст для подписей */
+}
+/* Цены в карточках товаров */
+body.light-theme .price {
+    color: #1a1d21 !important; /* Глубокий темный цвет */
+}
+
+/* Цены внутри модального окна (при выборе тарифа) */
+body.light-theme .tariff-card .price {
+    color: var(--primary) !important; /* Синий цвет выделит цену на белом фоне */
+}
+
+body.light-theme .tariff-card .days {
+    color: #64748b; /* Серый текст для дней */
+}
+
+/* Сами карточки тарифов в модалке */
+body.light-theme .tariff-card {
+    background: #f8fafc; /* Светло-голубоватый фон для тарифов */
+    border-color: rgba(0, 0, 0, 0.05);
+}
+body.light-theme .modal-header h2,
+body.light-theme .modal-header p {
+    color: #1a1d21;
+}
+
+body.light-theme .modal-content {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* --- Основные переменные --- */
+:root {
+    --bg-dark: #0a0b0d;
+    --bg-card: #111215;
+    --primary: #007bff;          /* Синий цвет */
+    --primary-glow: rgba(0, 123, 255, 0.4);
+    --accent: #00f2fe;
+    --text-main: #ffffff;
+    --text-muted: #8e9297;
+    --font-family: 'Montserrat', sans-serif;
+    --transition: all 0.3s ease;
+}
+
+/* --- Общие сбросы --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-family);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a { text-decoration: none; color: inherit; transition: var(--transition); }
+ul { list-style: none; }
+button { border: none; background: none; cursor: pointer; font-family: var(--font-family); transition: var(--transition); }
+
+/* --- Фоновая сетка поверх всего --- */
+.bg-grid {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: 
+        linear-gradient(rgba(0, 123, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 123, 255, 0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* --- Шапка сайта (Header) --- */
+header {
+    position: fixed;
+    top: 0; width: 100%;
+    background: rgba(10, 11, 13, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    z-index: 1000;
+    padding: 18px 0;
+}
+
+nav { display: flex; justify-content: space-between; align-items: center; }
+
+.logo { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px; color: var(--white); cursor: pointer; }
+.logo .accent { color: var(--primary); }
+
+.nav-links { display: flex; gap: 35px; }
+.nav-links a { font-weight: 500; font-size: 0.9rem; color: var(--text-muted); }
+.nav-links a:hover { color: var(--white); }
+
+.auth-buttons { display: flex; align-items: center; gap: 15px; }
+
+.btn-login {
+    padding: 10px 24px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--white);
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+.btn-login:hover { background: rgba(255, 255, 255, 0.08); }
+
+/* --- Главный экран (Hero) --- */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 80px;
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    /* Разделяем градиент и картинку запятой */
+    background-image: 
+        linear-gradient(90deg, rgba(10, 11, 13, 1) 0%, rgba(10, 11, 13, 0.7) 50%, rgba(10, 11, 13, 0.9) 100%),
+        url('bg.png'); 
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.hero-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 2;
+}
+
+.subtitle {
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-size: 3.8rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 25px;
+    color: var(--white);
+}
+
+/* Исправленный градиентный текст без ошибок */
+.gradient-text {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+    line-height: 1.7;
+}
+
+.hero-btns {
+    display: flex;
+    gap: 15px;
+}
+
+/* Кнопка "Join Us" (Синяя) */
+.btn-primary {
+    padding: 14px 32px;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 6px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 20px var(--primary-glow);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 25px var(--primary-glow); }
+
+/* --- Товары (Products) --- */
+.products { padding-bottom: 100px; position: relative; z-index: 2; }
+.section-title { text-align: center; font-size: 2.5rem; font-weight: 800; margin-bottom: 60px; }
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+/* Анимированный неоновый луч */
+.product-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    /* Делаем градиент более насыщенным: ярко-синий и голубой */
+    background: conic-gradient(
+        transparent, 
+        #007bff, 
+        #00d9ff, 
+        #007bff, 
+        transparent 40%
+    );
+    animation: rotate-border 3s linear infinite; /* Ускорили вращение до 3 секунд */
+    z-index: -2;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Внутренняя подложка (делаем её чуть меньше, чтобы рамка была толще) */
+.product-card::after {
+    content: '';
+    position: absolute;
+    inset: 3px; /* Толщина рамки теперь 3px */
+    background: #111215; 
+    border-radius: 11px;
+    z-index: -1;
+}
+
+/* Усиливаем эффект при наведении */
+.product-card:hover {
+    transform: translateY(-12px) scale(1.03); /* Сильнее приподнимаем */
+    box-shadow: 0 0 40px rgba(0, 123, 255, 0.6); /* Мощное свечение вокруг */
+}
+
+.product-card:hover::before {
+    opacity: 1;
+}
+
+/* Анимация вращения */
+@keyframes rotate-border {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Чтобы контент (текст и картинка) не пропадали */
+.card-header, .card-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* 2. АНИМАЦИЯ ПРИ НАВЕДЕНИИ (HOVER) */
+.product-card:hover {
+    /* Карточка приподнимается и чуть увеличивается (эффект приближения) */
+    transform: translateY(-10px) scale(1.02);
+    
+    /* Синяя рамка становится ярче */
+    border-color: #007bff !important;
+    
+    /* Мощное синее свечение (тень) */
+    box-shadow: 0 20px 40px rgba(0, 123, 255, 0.3);
+}
+
+/* 3. ДОПОЛНИТЕЛЬНО: Анимация картинки внутри */
+.product-card .card-header img {
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .card-header img {
+    /* Картинка внутри немного увеличивается при наведении на карточку */
+    transform: scale(1.1);
+}
+/* ЭФФЕКТ ПРИ НАВЕДЕНИИ (ПОЛНАЯ ЗАМЕНА) */
+.product-card:hover {
+    transform: translateY(-10px) scale(1.02) !important;
+    
+    /* 1. Синяя рамка */
+    border-color: #007bff !important; 
+    
+    /* 2. СИНЕЕ СВЕЧЕНИЕ (Заменяем старое зеленое) */
+    /* Здесь 0 20px 40px — это размер, а rgba(0, 123, 255, 0.4) — чистый СИНИЙ цвет */
+    box-shadow: 0 20px 40px rgba(0, 123, 255, 0.4) !important; 
+}
+
+/* На всякий случай проверяем свечение кнопки внутри карточки */
+.product-card:hover .btn-buy {
+    background-color: #007bff !important;
+    color: #fff !important;
+    /* Тень кнопки тоже делаем синей */
+    box-shadow: 0 0 15px rgba(0, 123, 255, 0.5) !important;
+}
+
+/* КОНТЕЙНЕР КАРТИНКИ */
+.card-header { 
+    position: relative; /* Это удерживает надпись внутри */
+    width: 100%;
+    height: 200px;
+}
+
+.card-header img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    display: block; 
+}
+
+
+
+.card-body { padding: 25px; flex-grow: 1; }
+.card-body h3 { font-size: 1.3rem; margin-bottom: 10px; }
+.card-body p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 25px; min-height: 40px; }
+
+.card-footer { display: flex; justify-content: space-between; align-items: center; }
+.price { font-size: 1.4rem; font-weight: 800; }
+
+.btn-buy {
+    padding: 10px 22px;
+    background: transparent;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    border-radius: 6px;
+    font-weight: 700;
+}
+.btn-buy:hover { background: var(--primary); color: #fff; }
+
+/* --- Подвал (Footer) --- */
+footer {
+    padding: 60px 0;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+/* --- Преимущества (Features) --- */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    padding: 100px 0;
+    position: relative;
+    z-index: 2;
+}
+
+.feature-card {
+    background: var(--bg-card);
+    padding: 40px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    transition: var(--transition);
+}
+.feature-card:hover { border-color: var(--primary); transform: translateY(-5px); }
+.feature-card i { font-size: 2rem; color: var(--primary); margin-bottom: 20px; }
+.feature-card h3 { margin-bottom: 10px; font-weight: 700; }
+.feature-card p { color: var(--text-muted); font-size: 0.9rem; }
+
+/* --- Товары (Products) --- */
+.products { padding-bottom: 100px; position: relative; z-index: 2; }
+.section-title { text-align: center; font-size: 2.5rem; font-weight: 800; margin-bottom: 60px; }
+/* Центрируем сетку и ограничиваем её ширину */
+.product-grid {
+    display: flex;
+    justify-content: center; /* Центрирует карточки */
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 50px; /* Отступ до статусов */
+}
+
+/* Уменьшенная карточка */
+.product-card {
+    background: var(--bg-card);
+    width: 300px; /* Было больше, теперь компактно */
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary);
+}
+
+.card-header img {
+    width: 100%;
+    height: 160px; /* Уменьшили высоту картинки */
+    object-fit: cover;
+}
+
+/* Стили для отдельного блока статусов внизу */
+.global-status-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.status-badge {
+    background: rgba(0, 242, 254, 0.05);
+    border: 1px solid rgba(0, 242, 254, 0.2);
+    padding: 10px 20px;
+    border-radius: 8px;
+    color: #00f2fe;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Светящаяся точка */
+.status-badge .dot {
+    width: 8px;
+    height: 8px;
+    background: #00f2fe;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00f2fe;
+    animation: pulseStatus 2s infinite;
+}
+
+@keyframes pulseStatus {
+    0% { opacity: 0.5; }
+    50% { opacity: 1; }
+    100% { opacity: 0.5; }
+}
+
+/* САМА КАРТИНКА */
+.card-header img {
+    width: 100%;
+    height: auto;       /* Картинка сама растягивает контейнер */
+    display: block;
+    object-fit: contain; /* Теперь она не будет обрезаться */
+}
+
+/* Остальные стили тела карточки (без изменений) */
+.card-body { padding: 25px; }
+.card-body h3 { font-size: 1.3rem; margin-bottom: 10px; color: #fff; }
+.card-body p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 25px; min-height: 40px; }
+
+.card-footer { display: flex; justify-content: space-between; align-items: center; }
+.price { font-size: 1.4rem; font-weight: 800; color: #fff; }
+
+/* --- Кнопка "Выбрать" (Специально ЗЕЛЕНАЯ) --- */
+.btn-buy {
+    padding: 10px 22px;
+    background: transparent;
+    /* Яркий зеленый цвет только для этой кнопки */
+    border: 1px solid #00ff64; 
+    color: #00ff64;
+    border-radius: 6px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.btn-buy:hover {
+    background: #00ff64;
+    color: #000; /* Черный текст при наведении на зеленый фон */
+    box-shadow: 0 0 20px rgba(0, 255, 100, 0.4);
+    transform: translateY(-3px);
+}
+
+.btn-buy:active {
+    transform: translateY(-1px);
+}
+
+/* --- Остальные синие элементы (для сравнения, оставь как есть) --- */
+.btn-primary, .btn-buy-now {
+    background: var(--primary); /* Синий из переменной */
+    color: #fff;
+    /* ... остальные стили ... */
+}
+.modal {
+    display: none; /* Окно скрыто по умолчанию */
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8); /* Затемнение фона */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Окно контента */
+.modal-content {
+    position: relative;
+    background: #111215;
+    margin: 8% auto;
+    padding: 40px;
+    width: 90%;
+    max-width: 750px;
+    border-radius: 20px;
+    border: 1px solid rgba(0, 123, 255, 0.2); /* Синяя рамка */
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+    animation: modalAppear 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+@keyframes modalAppear {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Кнопка закрытия (крестик) */
+.close-modal {
+    position: absolute;
+    top: 20px; right: 25px;
+    color: #5d6063;
+    font-size: 32px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.close-modal:hover { color: var(--primary); }
+
+.modal-header { text-align: center; margin-bottom: 35px; }
+.modal-header h2 { font-size: 2.2rem; color: #fff; margin-bottom: 5px; }
+.modal-header p { color: var(--text-muted); }
+
+/* Сетка тарифов */
+.tariff-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.tariff-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 35px 20px;
+    border-radius: 16px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.tariff-card:hover {
+    background: rgba(255, 255, 255, 0.04);
+    transform: translateY(-5px);
+}
+
+/* Стиль популярного тарифа */
+.tariff-card.popular {
+    border-color: var(--primary);
+    background: rgba(0, 123, 255, 0.03);
+    position: relative;
+}
+
+.badge {
+    position: absolute;
+    top: -12px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary);
+    color: #fff;
+    padding: 4px 15px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+.tariff-card .days { font-size: 0.9rem; color: var(--text-muted); display: block; margin-bottom: 10px; }
+.tariff-card .price { font-size: 2rem; font-weight: 800; color: #fff; display: block; margin-bottom: 25px; }
+
+/* СИНЯЯ КНОПКА ВЫБРАТЬ */
+.btn-buy {
+    padding: 10px 22px;
+    background: transparent;
+    border: 1px solid var(--primary); /* Синяя рамка кнопки */
+    color: var(--primary);           /* Синий текст */
+    border-radius: 6px;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: all 0.4s ease;
+    cursor: pointer;
+}
+
+.btn-buy:hover {
+    background: var(--primary);      /* Заливка синим */
+    color: #fff;                     /* Белый текст */
+    box-shadow: 0 0 15px var(--primary-glow);
+    transform: translateY(-2px);
+}
+/* Начальное состояние (до того как сработал JS) */
+.product-card {
+    opacity: 0;
+    transform: translateY(40px); /* Смещаем вниз */
+    /* transition — это 'магия' плавности */
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out; 
+    will-change: opacity, transform; /* Подсказка браузеру для плавной работы */
+}
+
+/* Состояние, когда JS добавил класс .show */
+.product-card.show {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+/* Вторая карточка появится чуть позже первой */
+.product-card:nth-child(2) {
+    transition-delay: 0.2s;
+}
+
+/* Третья карточка (если добавишь) еще позже */
+.product-card:nth-child(3) {
+    transition-delay: 0.4s;
+}
+/* Главный контейнер для центровки всего */
+.main-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    padding: 20px;
+}
+
+/* Контейнер для карточек (в ряд) */
+.cards-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap; /* Чтобы на мобилках переносились */
+}
+
+/* Сама карточка */
+.card {
+    background: #111215;
+    width: 350px; /* Фиксированная ширина, чтобы не ломалось */
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.card-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.card-body {
+    padding: 20px;
+    color: white;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+}
+.buy-btn {
+    /* Основные стили */
+    background: #007bff; /* Яркий синий цвет */
+    color: #ffffff;
+    padding: 10px 25px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: none;
+    
+    /* Подготовка к анимации */
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    transition: all 0.3s ease; /* Плавность для всех изменений */
+    z-index: 1;
+}
+
+/* Анимация при наведении (подъем и тень) */
+.buy-btn:hover {
+    transform: translateY(-3px); /* Кнопка прыгает вверх */
+    box-shadow: 0 10px 20px rgba(0, 123, 255, 0.4); /* Появляется свечение снизу */
+    background: #0069d9; /* Цвет становится чуть насыщеннее */
+}
+
+/* Эффект пробегающего блика (молния) */
+.buy-btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.4),
+        transparent
+    );
+    transition: 0.5s;
+    z-index: -1;
+}
+
+.buy-btn:hover::after {
+    left: 100%; /* Блик пролетает сквозь кнопку */
+}
+
+/* Анимация при нажатии */
+.buy-btn:active {
+    transform: translateY(-1px); /* Кнопка слегка прожимается */
+}
+
+/* ОТДЕЛЬНЫЕ СТАТУСЫ ВНИЗУ */
+.status-row {
+    display: flex;
+    gap: 15px;
+}
+
+.status-tag {
+    background: rgba(0, 123, 255, 0.1);
+    border: 1px solid #007bff;
+    color: #00d9ff;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+}
+/* Выравнивание всего контента по центру */
+.main-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px; /* Расстояние между карточками и статусами */
+    padding: 20px;
+}
+
+.cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Стили для маленьких кнопок-статусов */
+.status-footer {
+    display: flex;
+    gap: 15px; /* Расстояние между самими статусами */
+    justify-content: center;
+}
+
+.status-pill {
+    background: rgba(0, 123, 255, 0.05);
+    border: 1px solid rgba(0, 123, 255, 0.3);
+    padding: 8px 16px;
+    border-radius: 50px; /* Овальная форма */
+    color: #00d9ff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s;
+    cursor: default;
+}
+
+.status-pill:hover {
+    background: rgba(0, 217, 255, 0.1);
+    border-color: #00d9ff;
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.3);
+}
+
+/* Маленькая светящаяся точка */
+.dot {
+    width: 6px;
+    height: 6px;
+    background: #00d9ff;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #00d9ff;
+    animation: blink 2s infinite;
+}
+
+@keyframes blink {
+    0% { opacity: 0.4; }
+    50% { opacity: 1; }
+    100% { opacity: 0.4; }
+}
+.main-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* центрируем ВСЁ содержимое */
+}
+
+.cards-container {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  width: 100%;
+}
+
+.status-footer {
+  display: flex;
+  gap: 15px;
+  justify-content: center; /* центр кнопок */
+  width: 100%; /* важно */
+  margin-top: 20px;
+}
+.status-footer {
+  display: flex;
+  justify-content: center !important;
+  margin: 20px auto 0 auto !important;
+  position: static !important;
+  float: none !important;
+}
+.stats-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin: 20px auto 40px;
+    padding: 20px 40px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    width: fit-content;
+    backdrop-filter: blur(10px);
+}
+
+.stat-item {
+    text-align: center;
+}
+/* Увеличенное значение (цифры) */
+.stat-value {
+    font-size: 32px; /* Было 24px, теперь крупнее */
+    font-weight: 900; /* Максимальная жирность */
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.2;
+    /* Усиленное свечение для объема */
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.3), 0 0 40px rgba(0, 123, 255, 0.2);
+}
+
+/* Увеличенная подпись под цифрами */
+.stat-label {
+    font-size: 14px; /* Сделали чуть крупнее для читаемости */
+    color: #8e9297; /* Твой цвет var(--text-muted) */
+    text-transform: uppercase;
+    letter-spacing: 1.5px; /* Увеличили расстояние между буквами */
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+/* Увеличим и сам контейнер, чтобы тексту не было тесно */
+.stats-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 60px; /* Увеличили отступ между элементами */
+    margin: 30px auto 50px;
+    padding: 25px 50px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 20px;
+    width: fit-content;
+    backdrop-filter: blur(15px);
+}
+
+.stat-divider {
+    width: 1px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.online-dot {
+    width: 8px;
+    height: 8px;
+    background: #28a745; /* Зеленый цвет */
+    border-radius: 50%;
+    box-shadow: 0 0 8px #28a745;
+    animation: pulse-green 2s infinite;
+}
+
+@keyframes pulse-green {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.3); opacity: 0.7; }
+    100% { transform: scale(1); opacity: 1; }
+}
+/* Базовый стиль для иконок в шапке */
+.btn-icon {
+    background: none;
+    border: none;
+    color: var(--text-main); /* Используем белый цвет из переменных */
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    padding: 5px;
+}
+
+.btn-icon:hover {
+    color: var(--primary); /* Синий при наведении */
+    transform: scale(1.1);
+}
+
+/* Стили для светлой темы (когда она включена) */
+body.light-theme {
+    --bg-dark: #f0f2f5;
+    --bg-card: #ffffff;
+    --text-main: #1a1d21;
+    --text-muted: #64748b;
+}
+
+/* Изменяем цвет сетки в светлой теме, чтобы её было видно */
+body.light-theme .bg-grid {
+    background-image: 
+        linear-gradient(rgba(0, 123, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 123, 255, 0.05) 1px, transparent 1px);
+}
+/* --- Синие акценты для светлой темы --- */
+body.light-theme .price,
+body.light-theme .stat-value {
+    color: var(--primary) !important; /* Насыщенный синий цвет */
+    text-shadow: 0 4px 10px rgba(0, 123, 255, 0.1) !important; /* Мягкое свечение */
+    font-weight: 800;
+}
+
+/* Дополнительно сделаем цифры в тарифах (в модалке) тоже синими */
+body.light-theme .tariff-card .price {
+    color: var(--primary) !important;
+}
+
+/* И иконки преимуществ, чтобы они не терялись */
+body.light-theme .feature-card i {
+    color: var(--primary);
+}
+/* Эффект прозрачной стеклянной обводки для светлой темы */
+body.light-theme .tariff-card {
+    background: rgba(255, 255, 255, 0.6) !important; /* Полупрозрачный белый фон */
+    backdrop-filter: blur(10px);                    /* Размытие заднего плана */
+    
+    /* Сама "прозрачная" обводка */
+    border: 2px solid rgba(0, 0, 0, 0.1) !important; 
+    box-shadow: 
+        inset 0 0 0 1px rgba(255, 255, 255, 0.5), /* Внутренний блик для объема */
+        0 8px 32px rgba(31, 38, 135, 0.07);       /* Мягкая тень */
+    
+    border-radius: 15px !important;
+    padding: 20px !important;
+}
+
+/* Для 24 часа и 30 дней делаем обводку чуть более серой/заметной */
+body.light-theme .tariff-card:nth-child(1),
+body.light-theme .tariff-card:nth-child(3) {
+    border: 2px solid rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Центральная карточка (Popular) — оставляем синий акцент, но тоже "стеклянный" */
+body.light-theme .tariff-card:nth-child(2) {
+    border: 2px solid rgba(0, 123, 255, 0.4) !important;
+    background: rgba(255, 255, 255, 0.8) !important;
+    box-shadow: 0 10px 30px rgba(0, 123, 255, 0.1) !important;
+}
+
+/* Текст внутри, чтобы он не пропадал на прозрачном фоне */
+body.light-theme .tariff-card .days {
+    color: #1a1d21 !important;
+    font-weight: 700;
+}
+
+body.light-theme .tariff-card .price {
+    color: var(--primary) !important;
+}
+/* Базовый стиль кнопки КУПИТЬ */
+.btn-buy-link {
+    display: inline-block;
+    padding: 10px 25px;
+    background: var(--primary); /* Твой основной синий цвет */
+    color: #fff !important;      /* Белый текст */
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    border: none;
+    margin-top: 15px;
+    width: 100%; /* Растягиваем на всю ширину карточки */
+    text-align: center;
+}
+
+/* Эффект при наведении */
+.btn-buy-link:hover {
+    background: #0056b3; /* Чуть темнее при наведении */
+    transform: translateY(-2px); /* Прыжок вверх */
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+}
+
+/* Акцент для светлой темы (если нужно) */
+body.light-theme .btn-buy-link {
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+}
+
+/* Кнопка для НЕ активных тарифов в светлой теме (черная обводка) */
+body.light-theme .tariff-card:not(:nth-child(2)) .btn-buy-link {
+    background: #1a1d21; /* Черная кнопка для боковых тарифов */
+}
+
+body.light-theme .tariff-card:not(:nth-child(2)) .btn-buy-link:hover {
+    background: #333;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+/* Исправляем главный заголовок в светлой теме */
+body.light-theme .hero-content h1,
+body.light-theme h1 {
+    color: #1a1d21 !important; /* Делаем его темным для контраста */
+}
+
+/* Если ты хочешь, чтобы слово ПОТЕНЦИАЛ осталось синим */
+body.light-theme h1 span, 
+body.light-theme .accent-text {
+    color: var(--primary) !important;
+}
+
+/* Описание под заголовком тоже сделаем потемнее */
+body.light-theme .hero-content p {
+    color: #4a5568 !important;
+}
+body.light-theme .hero-content h1 {
+    color: #ffffff !important;
+}
+/* Эта кнопка всегда будет с белым текстом и рамкой, независимо от темы */
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 28px;
+    background: transparent;
+    color: #ffffff !important; /* Всегда белый текст */
+    border: 2px solid rgba(255, 255, 255, 0.4) !important; /* Всегда светлая рамка */
+    border-radius: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    margin-left: 15px;
+    font-size: 15px;
+    backdrop-filter: blur(5px); /* Легкое размытие, чтобы лучше читалось */
+}
+
+.btn-outline:hover {
+    border-color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+}
+/* Темная стеклянная обводка для статистики в светлой теме */
+body.light-theme .stats-container {
+    background: rgba(0, 0, 0, 0.03) !important; /* Едва заметный темный фон */
+    backdrop-filter: blur(10px);
+    
+    /* Делаем рамку темной и более выраженной */
+    border: 1.5px solid rgba(26, 29, 33, 0.15) !important; 
+    
+    /* Добавляем тень для объема, чтобы "квадрат" приподнялся над фоном */
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.05),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.4) !important;
+
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin: 40px auto !important;
+    width: fit-content !important;
+    min-width: 500px !important;
+    border-radius: 20px !important;
+    padding: 20px 40px !important;
+}
+/* Состояние покоя */
+body.light-theme .stats-container {
+    background: rgba(0, 0, 0, 0.03) !important;
+    backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(26, 29, 33, 0.15) !important; /* Наша серая рамка */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05) !important;
+    border-radius: 20px !important;
+    padding: 20px 40px !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin: 40px auto !important;
+    width: fit-content !important;
+    min-width: 500px !important;
+    transition: all 0.3s ease-in-out !important; /* Плавность */
+}
+/* Состояние при наведении - ПРАВИЛЬНЫЙ ВАРИАНТ БЕЗ ОШИБОК */
+body.light-theme .stats-container:hover {
+    /* Убираем фокусную рамку браузера */
+    outline: 0 !important;
+    
+    /* Принудительно оставляем цвет рамки мягким (не черным) */
+    border-color: rgba(26, 29, 33, 0.2) !important; 
+    
+    /* Убираем любые внешние свечения, которые могут казаться черной рамкой */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08) !important;
+    
+    /* Делаем фон чуть плотнее, чтобы подчеркнуть наведение */
+    background: rgba(0, 0, 0, 0.05) !important;
+    
+    /* Плавный подъем */
+    transform: translateY(-3px) !important;
+}
+
+/* Дополнительно: убираем синюю/черную обводку, если на блок кликнули */
+body.light-theme .stats-container:active,
+body.light-theme .stats-container:focus {
+    outline: none !important;
+    border-color: rgba(26, 29, 33, 0.15) !important;
+}
+/* Настройка самих чисел внутри "квадрата" */
+body.light-theme .stat-value {
+    color: var(--primary) !important; /* Твой ярко-синий цвет */
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+/* Настройка подписей (сейчас в сети / куплено сегодня) */
+body.light-theme .stat-label {
+    color: #64748b !important;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+}
+body.light-theme .stats-container {
+    /* ... твои предыдущие свойства (background, border, blur) ... */
+
+    display: flex !important;           /* Включаем гибкую разметку */
+    justify-content: center !important;  /* Центрируем содержимое внутри */
+    align-items: center !important;      /* Выравниваем по вертикали */
+    
+    margin: 40px auto !important;       /* Центрируем сам блок на странице (auto сделает отступы слева и справа равными) */
+    width: fit-content !important;      /* Блок будет ровно по размеру контента, а не на всю ширину */
+    min-width: 500px !important;        /* Минимальная ширина, чтобы не было слишком узко */
+    
+    position: relative !important;
+    left: 0 !important;                 /* Сбрасываем возможные смещения */
+    right: 0 !important;
+}
+
+/* Фикс для мобильных устройств, чтобы блок не вылезал за края */
+@media (max-width: 768px) {
+    body.light-theme .stats-container {
+        min-width: 90% !important;
+        gap: 20px !important;
+        padding: 20px !important;
+    }
+}
+/* Базовые стили для предупреждения (видны всегда) */
+.theme-warning {
+    display: block;
+    margin-top: 25px;
+    text-align: left; /* Чтобы было под кнопками */
+}
+
+.theme-warning span {
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* СТИЛЬ ДЛЯ ТЕМНОЙ ТЕМЫ (Красный/Агрессивный) */
+.theme-warning span {
+    background: rgba(255, 68, 68, 0.1);
+    color: #ff4444;
+    border: 1px solid rgba(255, 68, 68, 0.3);
+}
+
+/* СТИЛЬ ДЛЯ СВЕТЛОЙ ТЕМЫ (Желтый/Предупреждающий) */
+body.light-theme .theme-warning span {
+    background: rgba(255, 193, 7, 0.15) !important;
+    color: #856404 !important;
+    border: 1px solid rgba(133, 100, 4, 0.3) !important;
+}
